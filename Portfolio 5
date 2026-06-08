@@ -1,0 +1,52 @@
+Program Title: Expense Log String Parser
+
+Author: Dan Mark Anthony C. Clores
+
+Reference: Pythonlearn-06-Strings.pdf Core Concepts
+
+log_entry = "  Allowance_Fund: 5000.00  "
+expense_entry = "  Transpo_Expense: 1250.50  "
+
+print("--- Raw Input Strings ---")
+print("Log 1:", repr(log_entry))
+print("Log 2:", repr(expense_entry))
+
+
+clean_log = log_entry.strip()
+clean_expense = expense_entry.strip()
+
+
+colon_pos1 = clean_log.find(':')
+colon_pos2 = clean_expense.find(':')
+
+
+allowance_str = clean_log[colon_pos1 + 1 : ]
+expense_str = clean_expense[colon_pos2 + 1 : ]
+
+
+allowance_amount = float(allowance_str)
+expense_amount = float(expense_str)
+
+
+remaining_balance = allowance_amount - expense_amount
+
+print("\n========== Parsed Account Summary ==========")
+print("Extracted Allowance: PHP", allowance_amount)
+print("Extracted Expense  : PHP", expense_amount)
+print("Remaining Balance  : PHP", remaining_balance)
+
+if remaining_balance < 0:
+    print("Status             : Warning! Allowance Exceeded")
+else:
+    print("Status             : Success! Budget is Safe")
+print("============================================")
+--- Raw Input Strings ---
+Log 1: '  Allowance_Fund: 5000.00  '
+Log 2: '  Transpo_Expense: 1250.50  '
+
+========== Parsed Account Summary ==========
+Extracted Allowance: PHP 5000.0
+Extracted Expense  : PHP 1250.5
+Remaining Balance  : PHP 3749.5
+Status             : Success! Budget is Safe
+============================================
